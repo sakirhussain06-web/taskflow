@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.db
+benchmark_results.txt
+.DS_Store
