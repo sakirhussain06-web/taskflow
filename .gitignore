@@ -3,5 +3,4 @@ __pycache__/
 .venv/
 venv/
 *.db
-benchmark_results.txt
 .DS_Store
