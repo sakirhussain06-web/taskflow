@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow — Pod Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="control-bar" id="controlBar">
+    <div class="control-bar__brand">
+      <span class="control-bar__mark">TF</span>
+      <div>
+        <h1>TaskFlow</h1>
+        <p class="control-bar__subtitle">Dark-store engineering pod dashboard</p>
+      </div>
+    </div>
+    <div class="control-bar__stats" id="liveStats" aria-live="polite">
+      <div class="stat">
+        <span class="stat__value" id="statTotal">0</span>
+        <span class="stat__label">tasks</span>
+      </div>
+      <div class="stat">
+        <span class="stat__value" id="statHigh">0</span>
+        <span class="stat__label">high priority</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+
+    <section class="panel panel--form" aria-labelledby="addTaskHeading">
+      <h2 id="addTaskHeading">Add a task</h2>
+
+      <form id="addTaskForm" novalidate>
+        <div class="field">
+          <label for="titleInput">Title</label>
+          <input type="text" id="titleInput" name="title" placeholder="e.g. Restock cold-chain shelf 4" autocomplete="off" />
+          <span class="field__error" id="titleError" role="alert"></span>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="dueDateInput">Due date</label>
+            <input type="text" id="dueDateInput" name="due_date" placeholder="e.g. next friday" autocomplete="off" />
+          </div>
+
+          <div class="field">
+            <label for="priorityInput">Priority</label>
+            <select id="priorityInput" name="priority">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn--primary">Add task</button>
+      </form>
+
+      <div class="divider"><span>or describe it in plain English</span></div>
+
+      <form id="quickAddForm" novalidate>
+        <div class="field">
+          <label for="quickAddInput">Quick add</label>
+          <input type="text" id="quickAddInput" name="quickAddDescription" placeholder="e.g. Finish the report next Friday, it's urgent" autocomplete="off" />
+        </div>
+        <button type="submit" class="btn btn--ghost">Parse &amp; add</button>
+      </form>
+    </section>
+
+    <section class="panel panel--list" aria-labelledby="taskListHeading">
+      <div class="panel__header-row">
+        <h2 id="taskListHeading">Tasks</h2>
+        <div class="sort-controls">
+          <label for="sortSelect">Sort</label>
+          <select id="sortSelect">
+            <option value="">None</option>
+            <option value="priority">Priority</option>
+            <option value="due_date">Due date</option>
+          </select>
+        </div>
+      </div>
+
+      <p class="panel__status" id="loadStatus">Loading tasks…</p>
+
+      <div id="taskListContainer" class="task-list" aria-live="polite"></div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
